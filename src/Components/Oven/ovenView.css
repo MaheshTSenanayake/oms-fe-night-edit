@@ -1,0 +1,13 @@
+.oven-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px; /* Space between the cards */
+  justify-content: flex-start; /* Align cards to the start of the row */
+  width: 1440px; /* Set width to accommodate 4 cards + gaps */
+}
+
+.oven-grid > * {
+  width: 453px; /* Fixed width for each card */
+  height: 427px; /* Fixed height for each card */
+  box-sizing: border-box;
+}

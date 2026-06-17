@@ -1,0 +1,71 @@
+import PropTypes from "prop-types";
+import { forwardRef } from "react";
+import { useTheme } from "@mui/material/styles";
+import { Box } from "@mui/material";
+import { StyledLabel } from "./styles";
+
+const Label = forwardRef(
+  (
+    {
+      children,
+      color = "default",
+      variant = "soft",
+      startIcon,
+      endIcon,
+      sx,
+      ...other
+    },
+    ref
+  ) => {
+    const theme = useTheme();
+
+    const iconStyles = {
+      width: 16,
+      height: 16,
+      "& svg, img": { width: 1, height: 1, objectFit: "cover" },
+    };
+
+    return (
+        <StyledLabel
+        ref={ref}
+        component="span"
+        theme={theme}
+        ownerState={{ color, variant }} // Pass color and variant as part of ownerState
+        sx={{
+          ...(startIcon && { pl: 0.75 }),
+          ...(endIcon && { pr: 0.75 }),
+          ...sx,
+        }}
+        {...other}
+      >
+        {startIcon && <Box sx={{ mr: 0.75, ...iconStyles }}>{startIcon}</Box>}
+
+        {children}
+
+        {endIcon && <Box sx={{ ml: 0.75, ...iconStyles }}>{endIcon}</Box>}
+      </StyledLabel>
+    );
+  }
+);
+
+// Add display name
+Label.displayName = "Label";
+
+Label.propTypes = {
+  children: PropTypes.node,
+  endIcon: PropTypes.object,
+  startIcon: PropTypes.object,
+  sx: PropTypes.object,
+  variant: PropTypes.oneOf(["filled", "outlined", "ghost", "soft"]),
+  color: PropTypes.oneOf([
+    "default",
+    "primary",
+    "secondary",
+    "info",
+    "success",
+    "warning",
+    "error",
+  ]),
+};
+
+export default Label;
